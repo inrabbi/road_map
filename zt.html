@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eFarmerID - Farmer Registration with Biometrics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Add QR Code library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --secondary-green: #218838;
+            --dark-green: #1e7e34;
+            --light-green: #d4edda;
+            --accent-blue: #17a2b8;
+            --agent-orange: #fd7e14;
+            --offline-red: #dc3545;
+            --biometric-purple: #6f42c1;
+            --highlight-yellow: #fff3cd;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* ... (all your existing styles) ... */
+        
+        /* QR Code Styles */
+        .qrcode-container {
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            max-width: 300px;
+        }
+        
+        .qrcode-container canvas {
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: white;
+        }
+        
+        .verification-id {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--dark-green);
+            margin: 15px 0;
+        }
+        
+        .download-btn {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ... (all your existing HTML) ... -->
+
+    <!-- Success Modal with QR Code -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+                    </div>
+                    <h4 class="mb-3">Registration Successful!</h4>
+                    <p class="mb-2">Farmer ID: <strong id="successFarmerId">F-2023-00456</strong></p>
+                    
+                    <!-- QR Code Container -->
+                    <div class="qrcode-container mt-4">
+                        <div id="qrcode"></div>
+                        <div class="verification-id" id="verificationText">Scan to verify</div>
+                        <button class="btn btn-outline-primary download-btn" id="downloadQR">
+                            <i class="bi bi-download me-2"></i> Download QR Code
+                        </button>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                            <i class="bi bi-printer me-2"></i> Print ID Card
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="registerAnother">
+                            <i class="bi bi-plus-circle me-2"></i> Register Another Farmer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ... (all your existing JavaScript) ...
+
+        // Generate a unique farmer ID
+        function generateFarmerId() {
+            const timestamp = new Date().getTime().toString().slice(-6);
+            const randomNum = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `F-${new Date().getFullYear()}-${timestamp}${randomNum}`;
+        }
+
+        // Generate QR Code with farmer data
+        function generateQRCode(farmerId, farmerData) {
+            // Create a verification URL with the farmer ID
+            const verificationUrl = `https://efarmerid.verification.ke/verify?id=${farmerId}`;
+            
+            // Create QR code
+            const qrElement = document.getElementById('qrcode');
+            qrElement.innerHTML = ''; // Clear previous QR code
+            
+            QRCode.toCanvas(qrElement, verificationUrl, {
+                width: 200,
+                margin: 1,
+                color: {
+                    dark: '#000000',
+                    light: '#ffffff'
+                }
+            }, function(error) {
+                if (error) console.error(error);
+                console.log('QR code generated successfully!');
+            });
+            
+            // Update verification text
+            document.getElementById('verificationText').textContent = `ID: ${farmerId}`;
+            document.getElementById('successFarmerId').textContent = farmerId;
+            
+            // Set up download button
+            document.getElementById('downloadQR').onclick = function() {
+                downloadQRCode(farmerId);
+            };
+        }
+
+        // Download QR Code as PNG
+        function downloadQRCode(farmerId) {
+            const canvas = document.querySelector('#qrcode canvas');
+            const link = document.createElement('a');
+            link.download = `efarmerid-${farmerId}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Update the submit button click handler to include QR code generation
+        document.addEventListener('DOMContentLoaded', function() {
+            // ... (your existing DOMContentLoaded code) ...
+            
+            // Submit button click handler
+            submitBtn.addEventListener('click', function() {
+                if (document.getElementById('declaration').checked) {
+                    // Generate farmer ID
+                    const farmerId = generateFarmerId();
+                    
+                    // Collect farmer data for QR code
+                    const farmerData = {
+                        id: farmerId,
+                        name: `${document.getElementById('firstName').value} ${document.getElementById('lastName').value}`,
+                        idNumber: document.getElementById('idNumber').value,
+                        location: `${document.getElementById('county').value}, ${document.getElementById('subCounty').value}`,
+                        date: new Date().toLocaleDateString(),
+                        agent: 'JM-254' // This would come from the logged-in agent
+                    };
+                    
+                    // Generate QR code
+                    generateQRCode(farmerId, farmerData);
+                    
+                    // Show success modal
+                    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                    successModal.show();
+                    
+                    // Reset form for new registration when "Register Another" is clicked
+                    document.getElementById('registerAnother').addEventListener('click', function() {
+                        personalInfoSection.style.display = 'block';
+                        locationSection.style.display = 'none';
+                        farmDetailsSection.style.display = 'none';
+                        biometricSection.style.display = 'none';
+                        verificationSection.style.display = 'none';
+                        updateProgress(1);
+                        nextBtn.style.display = 'block';
+                        
+                        // Reset form fields
+                        document.getElementById('personalInfoForm').reset();
+                        document.getElementById('accountDetailsForm').reset();
+                        document.getElementById('regionBiometricsForm').reset();
+                    });
+                } else {
+                    alert('Please certify that the information is accurate by checking the declaration box');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

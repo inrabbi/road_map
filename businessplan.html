@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Farmer ID | Interactive Business Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Application Structure Plan: The SPA is designed as a top-to-bottom narrative infographic, guiding the user through the business plan in a logical story: The Problem, Our Solution, Services, Target Market, Roadmap, Financials, and finally, Our Competitive Advantage. This single-page, scrollable format was chosen over a tabbed or multi-page layout to create a seamless, persuasive flow that is ideal for presenting a business case to potential investors or partners. It transforms a static document into an engaging journey. -->
+    <!-- Visualization & Content Choices: Report Info: Financial Projections (table), Roadmap (text), and other qualitative sections. Goal: Change, Compare, Organize, Inform. Viz/Presentation Method: Financials are visualized with a Stacked Bar Chart (Chart.js/Canvas) to show both total revenue growth over time (Change) and the contribution of each revenue stream (Compare). The Roadmap is a custom-built timeline diagram (HTML/CSS) to better organize the phased plan. Other sections use icon-driven cards (HTML/CSS) to inform and break down complex text. Justification: This mix of interactive charts and structured visual layouts makes dense business information highly digestible and visually appealing, enhancing comprehension and impact. Library/Method: Chart.js for the financial chart, Vanilla JS for any future interactions, and Tailwind CSS for all layouts and diagrams. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F4F8; /* Light Blue-Gray Background */
+        }
+        .section-title {
+            color: #0A2463; /* Deep Blue */
+        }
+        .accent-color {
+            color: #3E92CC; /* Bright Blue */
+        }
+        .accent-bg {
+            background-color: #3E92CC;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-700">
+
+    <!-- Header -->
+    <header class="bg-white text-center py-12">
+        <div class="max-w-4xl mx-auto px-4">
+            <h1 class="text-5xl md:text-6xl font-extrabold section-title">e-Farmer ID</h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-600">An Interactive Business Plan</p>
+            <p class="mt-4 max-w-2xl mx-auto text-lg">Empowering the agricultural value chain by establishing a secure and verifiable digital identity for every farmer.</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+
+        <!-- Problem & Solution Section -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold section-title">The Challenge & Our Vision</h2>
+                <p class="mt-4 text-lg max-w-3xl mx-auto">The agricultural sector faces critical data gaps. e-Farmer ID provides a unified digital platform to bridge them.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="card p-8">
+                    <h3 class="text-2xl font-bold text-red-600 flex items-center"><span class="text-3xl mr-3">⚠️</span>The Problem</h3>
+                    <ul class="mt-4 space-y-3 text-lg">
+                        <li class="flex"><span class="mr-2 accent-color">›</span>Lack of verifiable farmer data.</li>
+                        <li class="flex"><span class="mr-2 accent-color">›</span>Inefficient supply chains.</li>
+                        <li class="flex"><span class="mr-2 accent-color">›</span>Limited access to financial services.</li>
+                        <li class="flex"><span class="mr-2 accent-color">›</span>Inaccurate policy planning.</li>
+                    </ul>
+                </div>
+                <div class="card p-8">
+                    <h3 class="text-2xl font-bold text-green-600 flex items-center"><span class="text-3xl mr-3">💡</span>The Solution</h3>
+                    <ul class="mt-4 space-y-3 text-lg">
+                        <li class="flex"><span class="mr-2 accent-color">›</span>Tamper-proof digital identities.</li>
+                        <li class="flex"><span class="mr-2 accent-color">›</span>Secure data management & analytics.</li>
+                        <li class="flex"><span class="mr-2 accent-color">›</span>Direct-to-farmer marketplace.</li>
+                        <li class="flex"><span class="mr-2 accent-color">›</span>Gateway to financial inclusion.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products and Services Section -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold section-title">Our Core Services</h2>
+                <p class="mt-4 text-lg max-w-3xl mx-auto">Our offerings are built on four strategic pillars, creating a comprehensive ecosystem for the modern agricultural sector.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card p-6 text-center">
+                    <div class="text-5xl mb-4">👤</div>
+                    <h3 class="text-xl font-bold section-title">Digital Identity & Data</h3>
+                    <p class="mt-2">Secure biometric and blockchain-based identities, verification, and data analytics.</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <div class="text-5xl mb-4">🛒</div>
+                    <h3 class="text-xl font-bold section-title">Marketplace & E-commerce</h3>
+                    <p class="mt-2">An online platform for inputs, produce, and equipment with integrated logistics.</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <div class="text-5xl mb-4">🤝</div>
+                    <h3 class="text-xl font-bold section-title">Services & Support</h3>
+                    <p class="mt-2">Expert consulting, technical training, and promotion of rural financial inclusion.</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <div class="text-5xl mb-4">📈</div>
+                    <h3 class="text-xl font-bold section-title">Strategy & Growth</h3>
+                    <p class="mt-2">IP management, strategic partnerships, and data analysis for decision-making.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap Section -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold section-title">Implementation Roadmap</h2>
+                <p class="mt-4 text-lg max-w-3xl mx-auto">Our path to market leadership is a structured, three-phase journey from foundation to full-scale growth.</p>
+            </div>
+            <div class="relative">
+                <!-- The connecting line -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-300 transform -translate-y-1/2"></div>
+                <div class="grid md:grid-cols-3 gap-16 relative">
+                    <div class="card p-6">
+                        <div class="accent-bg text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">1</div>
+                        <h3 class="text-xl font-bold section-title">Foundation & Core Product</h3>
+                        <p class="mt-2 font-semibold accent-color">Objective:</p>
+                        <p>Launch the core digital identity platform and foundational data management tools.</p>
+                    </div>
+                    <div class="card p-6">
+                        <div class="accent-bg text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">2</div>
+                        <h3 class="text-xl font-bold section-title">Marketplace & Ecosystem</h3>
+                        <p class="mt-2 font-semibold accent-color">Objective:</p>
+                        <p>Establish the online marketplace and integrate e-commerce and financial services.</p>
+                    </div>
+                    <div class="card p-6">
+                        <div class="accent-bg text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">3</div>
+                        <h3 class="text-xl font-bold section-title">Scaling & Strategic Growth</h3>
+                        <p class="mt-2 font-semibold accent-color">Objective:</p>
+                        <p>Offer data analytics as a service, secure IP, and forge large-scale partnerships.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Financial Projections Section -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold section-title">Financial Projections</h2>
+                <p class="mt-4 text-lg max-w-3xl mx-auto">Our revenue model is designed for sustainable growth, diversifying across our service pillars as we scale. The chart below illustrates our projected revenue streams over the first three years.</p>
+            </div>
+            <div class="card p-6">
+                <div class="chart-container">
+                    <canvas id="financialsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competitive Advantage Section -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold section-title">Our Competitive Advantage</h2>
+                <p class="mt-4 text-lg max-w-3xl mx-auto">e-Farmer ID stands apart through a combination of technology, strategy, and a farmer-centric approach.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card p-6 flex items-center">
+                    <span class="text-5xl mr-6">🔗</span>
+                    <div>
+                        <h3 class="text-xl font-bold section-title">Unified Platform</h3>
+                        <p>An integrated ecosystem combining identity, market, and financial services.</p>
+                    </div>
+                </div>
+                <div class="card p-6 flex items-center">
+                    <span class="text-5xl mr-6">🛡️</span>
+                    <div>
+                        <h3 class="text-xl font-bold section-title">Blockchain Integration</h3>
+                        <p>Ensuring data integrity and security to build trust with all stakeholders.</p>
+                    </div>
+                </div>
+                <div class="card p-6 flex items-center">
+                    <span class="text-5xl mr-6">📊</span>
+                    <div>
+                        <h3 class="text-xl font-bold section-title">Data-Driven Approach</h3>
+                        <p>Offering unique insights and targeted services that competitors cannot match.</p>
+                    </div>
+                </div>
+                <div class="card p-6 flex items-center">
+                    <span class="text-5xl mr-6">💰</span>
+                    <div>
+                        <h3 class="text-xl font-bold section-title">Financial Inclusion</h3>
+                        <p>Addressing a fundamental need for farmers, creating a powerful value proposition.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white mt-16">
+        <div class="max-w-7xl mx-auto py-6 px-4 text-center text-gray-500">
+            <p>&copy; 2025 e-Farmer ID. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const ctx = document.getElementById('financialsChart').getContext('2d');
+            
+            const financialData = {
+                labels: ['Year 1 (Phase 1)', 'Year 2 (Phase 2)', 'Year 3 (Phase 3)'],
+                datasets: [
+                    {
+                        label: 'Identity & Onboarding Fees',
+                        data: [50000, 200000, 750000],
+                        backgroundColor: '#0A2463', // Deep Blue
+                    },
+                    {
+                        label: 'Software & Hardware Sales',
+                        data: [25000, 100000, 400000],
+                        backgroundColor: '#3E92CC', // Bright Blue
+                    },
+                    {
+                        label: 'Marketplace Commissions',
+                        data: [0, 50000, 300000],
+                        backgroundColor: '#70C1B3', // Teal
+                    },
+                    {
+                        label: 'Consulting & Training',
+                        data: [10000, 50000, 200000],
+                        backgroundColor: '#F3A712', // Yellow
+                    },
+                    {
+                        label: 'Data Analytics Services',
+                        data: [0, 0, 150000],
+                        backgroundColor: '#ED6A5A', // Red
+                    }
+                ]
+            };
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: financialData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                            grid: { display: false }
+                        },
+                        y: {
+                            stacked: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000) + 'K';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Projected Revenue Growth by Stream (USD)',
+                            font: { size: 18, weight: 'bold' },
+                            padding: { top: 10, bottom: 30 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                },
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed.y);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

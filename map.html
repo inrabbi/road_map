@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Farmer ID | Strategic Roadmap Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic & Playful -->
+    <!-- Application Structure Plan: The infographic is structured as a vertical, scrollable timeline, which is the most intuitive way to represent a phased roadmap. The narrative flows chronologically from top to bottom, guiding the user through Phase 1, Phase 2, and Phase 3. This linear structure was chosen to clearly communicate the progression of the business plan over time, making the strategic journey easy to follow. Each phase is a distinct visual section, ensuring the content is digestible. -->
+    <!-- Visualization & Content Choices: Report Info: Three-phase roadmap with objectives and activities. Goal: Change, Organize, Compare. Viz/Presentation Method: The core is a timeline created with structured HTML/CSS, which shows change and organization. Within each phase, a simple Bar Chart (Chart.js/Canvas) compares the number of strategic objectives to key activities, offering a quick visual summary of focus. Big Number callouts are used to highlight the count of objectives per phase for scannability. Justification: This multi-layered approach transforms a text-heavy document into a visually compelling story, making complex strategic information accessible and engaging. Library/Method: Chart.js for charts, HTML/CSS for the timeline structure. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #e2e8f0;
+            border-radius: 2px;
+        }
+        .timeline-item {
+            position: relative;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 2.5rem; 
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 4px solid #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+            max-height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-12 md:py-20">
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-[#003459]">e-Farmer ID</h1>
+            <p class="mt-4 text-2xl text-[#007EA7] font-medium">Our Strategic Roadmap to a Digital Future</p>
+            <p class="mt-2 text-lg text-gray-600 max-w-3xl mx-auto">A visual journey through our plan to build, expand, and scale our impact in the agricultural sector, one phase at a time.</p>
+        </header>
+
+        <div class="relative timeline-container max-w-4xl mx-auto">
+            
+            <div class="timeline-item mb-12">
+                <div class="timeline-dot bg-[#00A8E8]"></div>
+                <div class="md:w-1/2 md:pr-8"></div>
+                <div class="md:w-1/2 md:pl-8">
+                    <div class="bg-white rounded-2xl shadow-xl p-6 border-t-8 border-[#00A8E8]">
+                        <p class="text-sm font-bold text-[#00A8E8]">PHASE 1</p>
+                        <h2 class="text-3xl font-bold text-gray-800 mt-1">Foundation & Core Product</h2>
+                        <p class="text-gray-600 mt-3">This initial phase is all about building the essential digital infrastructure and onboarding our first users to establish a strong base.</p>
+                        <div class="mt-6">
+                            <h3 class="font-semibold text-lg text-gray-700">Focus Distribution</h3>
+                            <div class="chart-container mt-2">
+                                <canvas id="phase1Chart"></canvas>
+                            </div>
+                            <p class="text-sm text-center text-gray-500 mt-2">A comparison of strategic goals versus the key actions needed to achieve them in this foundational stage.</p>
+                        </div>
+                        <div class="mt-6">
+                            <h3 class="font-semibold text-lg text-gray-700">Objectives in Focus: <span class="text-3xl font-bold text-[#00A8E8]">3</span></h3>
+                            <ul class="mt-2 space-y-2 text-gray-600 list-inside">
+                                <li class="flex items-start"><span class="text-[#00A8E8] mr-2 mt-1">●</span><span>Deploy core digital identity solutions.</span></li>
+                                <li class="flex items-start"><span class="text-[#00A8E8] mr-2 mt-1">●</span><span>Establish verification and traceability services.</span></li>
+                                <li class="flex items-start"><span class="text-[#00A8E8] mr-2 mt-1">●</span><span>Develop data collection & onboarding tools.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item mb-12">
+                <div class="timeline-dot bg-[#FF9F1C]"></div>
+                <div class="md:w-1/2 md:pl-8 md:ml-auto">
+                    <div class="bg-white rounded-2xl shadow-xl p-6 border-t-8 border-[#FF9F1C]">
+                        <p class="text-sm font-bold text-[#FF9F1C]">PHASE 2</p>
+                        <h2 class="text-3xl font-bold text-gray-800 mt-1">Marketplace & Ecosystem</h2>
+                        <p class="text-gray-600 mt-3">With a stable platform, we will now leverage our user base to build interconnected services and a vibrant online marketplace.</p>
+                        <div class="mt-6">
+                            <h3 class="font-semibold text-lg text-gray-700">Focus Distribution</h3>
+                            <div class="chart-container mt-2">
+                                <canvas id="phase2Chart"></canvas>
+                            </div>
+                            <p class="text-sm text-center text-gray-500 mt-2">Visualizing the balance between expanding our platform's features and the activities required to build a thriving ecosystem.</p>
+                        </div>
+                        <div class="mt-6">
+                            <h3 class="font-semibold text-lg text-gray-700">Objectives in Focus: <span class="text-3xl font-bold text-[#FF9F1C]">4</span></h3>
+                            <ul class="mt-2 space-y-2 text-gray-600 list-inside">
+                                <li class="flex items-start"><span class="text-[#FF9F1C] mr-2 mt-1">●</span><span>Launch the online marketplace.</span></li>
+                                <li class="flex items-start"><span class="text-[#FF9F1C] mr-2 mt-1">●</span><span>Integrate e-commerce support services.</span></li>
+                                <li class="flex items-start"><span class="text-[#FF9F1C] mr-2 mt-1">●</span><span>Provide consulting and technical support.</span></li>
+                                <li class="flex items-start"><span class="text-[#FF9F1C] mr-2 mt-1">●</span><span>Promote rural financial inclusion.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot bg-[#DB504A]"></div>
+                <div class="md:w-1/2 md:pr-8"></div>
+                <div class="md:w-1/2 md:pl-8">
+                    <div class="bg-white rounded-2xl shadow-xl p-6 border-t-8 border-[#DB504A]">
+                        <p class="text-sm font-bold text-[#DB504A]">PHASE 3</p>
+                        <h2 class="text-3xl font-bold text-gray-800 mt-1">Scaling & Strategic Growth</h2>
+                        <p class="text-gray-600 mt-3">This phase is about scaling operations, leveraging data, and forging key alliances to ensure long-term sustainability and impact.</p>
+                        <div class="mt-6">
+                            <h3 class="font-semibold text-lg text-gray-700">Focus Distribution</h3>
+                            <div class="chart-container mt-2">
+                                <canvas id="phase3Chart"></canvas>
+                            </div>
+                            <p class="text-sm text-center text-gray-500 mt-2">Illustrating the shift towards high-level strategic goals and the operational activities needed to support rapid growth.</p>
+                        </div>
+                        <div class="mt-6">
+                            <h3 class="font-semibold text-lg text-gray-700">Objectives in Focus: <span class="text-3xl font-bold text-[#DB504A]">5</span></h3>
+                            <ul class="mt-2 space-y-2 text-gray-600 list-inside">
+                                <li class="flex items-start"><span class="text-[#DB504A] mr-2 mt-1">●</span><span>Offer data analytics as a service.</span></li>
+                                <li class="flex items-start"><span class="text-[#DB504A] mr-2 mt-1">●</span><span>Analyze data for policy & research.</span></li>
+                                <li class="flex items-start"><span class="text-[#DB504A] mr-2 mt-1">●</span><span>Secure intellectual property rights.</span></li>
+                                <li class="flex items-start"><span class="text-[#DB504A] mr-2 mt-1">●</span><span>Form strategic national/global partnerships.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const chartConfig = {
+                type: 'bar',
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false,
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                precision: 0,
+                                font: { weight: 'bold' }
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false,
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                font: {
+                                    size: 14,
+                                    weight: '600'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: true,
+                            backgroundColor: '#333',
+                            titleFont: { size: 16, weight: 'bold' },
+                            bodyFont: { size: 14 },
+                            padding: 12,
+                            cornerRadius: 8,
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const phase1Data = {
+                labels: ['Objectives', 'Key Activities'],
+                datasets: [{
+                    label: 'Count',
+                    data: [3, 4],
+                    backgroundColor: ['#00A8E8', '#90E0EF'],
+                    borderRadius: 8,
+                    barThickness: 30,
+                }]
+            };
+            new Chart(document.getElementById('phase1Chart'), { ...chartConfig, data: phase1Data });
+
+            const phase2Data = {
+                labels: ['Objectives', 'Key Activities'],
+                datasets: [{
+                    label: 'Count',
+                    data: [4, 4],
+                    backgroundColor: ['#FF9F1C', '#F7B801'],
+                    borderRadius: 8,
+                    barThickness: 30,
+                }]
+            };
+            new Chart(document.getElementById('phase2Chart'), { ...chartConfig, data: phase2Data });
+
+            const phase3Data = {
+                labels: ['Objectives', 'Key Activities'],
+                datasets: [{
+                    label: 'Count',
+                    data: [5, 4],
+                    backgroundColor: ['#DB504A', '#F4845F'],
+                    borderRadius: 8,
+                    barThickness: 30,
+                }]
+            };
+            new Chart(document.getElementById('phase3Chart'), { ...chartConfig, data: phase3Data });
+        });
+    </script>
+</body>
+</html>

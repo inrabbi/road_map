@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eFarmerID - Digital Identity for Modern Agriculture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --primary-dark: #1B5E20;
+            --secondary: #FFA000;
+            --secondary-light: #FFC107;
+            --dark: #333;
+            --light: #f8f8f8;
+            --gray: #666;
+            --light-gray: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-light);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Business Model Canvas */
+        #canvas {
+            background-color: white;
+        }
+        
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .canvas-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .canvas-item h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Business Model */
+        #business-model {
+            background-color: var(--light);
+        }
+        
+        .model-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .model-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+        
+        .model-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .model-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Investment Pitch */
+        #investment {
+            background-color: white;
+        }
+        
+        .pitch-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .pitch-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .pitch-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .pitch-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+        
+        /* Roadmap */
+        #roadmap {
+            background-color: var(--light);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-light);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .left::after {
+            right: -13px;
+        }
+        
+        .right::after {
+            left: -13px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        .btn-light {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-light:hover {
+            background: var(--light-gray);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .canvas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 18px;
+            }
+            
+            .left::after, .right::after {
+                left: 18px;
+            }
+            
+            .right {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">e<span>FarmerID</span></div>
+                <ul class="nav-links">
+                    <li><a href="#canvas">Business Model Canvas</a></li>
+                    <li><a href="#business-model">Business Model</a></li>
+                    <li><a href="#investment">Investment Pitch</a></li>
+                    <li><a href="#roadmap">Roadmap</a></li>
+                    <li><a href="#contact" class="btn">Get Started</a></li>
+                </ul>
+                <div class="mobile-menu">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Digital Identity Solutions for Modern Farmers</h1>
+            <p>eFarmerID provides farmers with a secure digital identity that unlocks access to financial services, marketplaces, and agricultural support systems.</p>
+            <a href="#contact" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Business Model Canvas Section -->
+    <section id="canvas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Business Model Canvas</h2>
+                <p>A comprehensive overview of how eFarmerID creates, delivers, and captures value</p>
+            </div>
+            
+            <div class="canvas-grid">
+                <div class="canvas-item">
+                    <h3>Key Partners</h3>
+                    <p>Government agricultural departments, financial institutions, technology providers, NGOs, agricultural suppliers</p>
+                </div>
+                <div class="canvas-item">
+                    <h3>Key Activities</h3>
+                    <p>Platform development, farmer registration, data management, partnership development, customer support</p>
+                </div>
+                <div class="canvas-item">
+                    <h3>Key Resources</h3>
+                    <p>Digital platform, verification technology, database, field agents, partnerships</p>
+                </div>
+                <div class="canvas-item">
+                    <h3>Value Propositions</h3>
+                    <p>Secure digital identity for farmers, access to financial services, market linkages, agricultural advisory services</p>
+                </div>
+                <div class="canvas-item">
+                    <h3>Customer Relationships</h3>
+                    <p>Self-service platform, field support agents, customer support, educational content</p>
+                </div>
+                <div class="canvas-item">
+                    <h3>Channels</h3>
+                    <p>Mobile app, web portal, field agents, partner networks, agricultural extension services</p>
+                </div>
+                <div class="canvas-item">
+                    <h3>Customer Segments</h3>
+                    <p>Smallholder farmers, commercial farmers, agricultural cooperatives, agribusinesses</p>
+                </div>
+                <div class="canvas-item">
+                    <h3>Cost Structure</h3>
+                    <p>Technology development, verification costs, marketing, personnel, partnership management</p>
+                </div>
+                <div class="canvas-item">
+                    <h3>Revenue Streams</h3>
+                    <p>Subscription fees, transaction commissions, premium services, data analytics (anonymized), API access fees</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model Section -->
+    <section id="business-model">
+        <div class="container">
+            <div class="section-title">
+                <h2>Business Model</h2>
+                <p>How eFarmerID creates sustainable value for farmers and stakeholders</p>
+            </div>
+            
+            <div class="model-content">
+                <div class="model-text">
+                    <h3>Our Value-Creation Framework</h3>
+                    <p>eFarmerID operates on a platform business model that connects farmers with essential services through a verified digital identity. Our model creates value through:</p>
+                    <ul>
+                        <li><strong>Farmer Empowerment:</strong> Giving farmers control over their digital identity and data</li>
+                        <li><strong>Service Integration:</strong> Creating a single point of access to multiple agricultural services</li>
+                        <li><strong>Data-Driven Insights:</strong> Generating valuable agricultural analytics while protecting privacy</li>
+                        <li><strong>Ecosystem Development:</strong> Building a network effect that benefits all participants</li>
+                    </ul>
+                    <p>We generate revenue through multiple streams while maintaining affordability for farmers through cross-subsidization from institutional users.</p>
+                </div>
+                <div class="model-image">
+                    <img src="https://images.unsplash.com/photo-1621905252507-3542c6f12a71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Business Model Visualization">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Pitch Section -->
+    <section id="investment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Investment Pitch</h2>
+                <p>Join us in building the digital infrastructure for global agriculture</p>
+            </div>
+            
+            <div class="pitch-cards">
+                <div class="pitch-card">
+                    <h3>The Problem</h3>
+                    <p>Over 500 million smallholder farmers lack formal identification, limiting their access to financial services, markets, and government support programs.</p>
+                </div>
+                <div class="pitch-card">
+                    <h3>Our Solution</h3>
+                    <p>A secure, verifiable digital identity platform specifically designed for farmers, connecting them to essential services and opportunities.</p>
+                </div>
+                <div class="pitch-card">
+                    <h3>Market Opportunity</h3>
+                    <p>The agricultural technology market is projected to reach $22 billion by 2025, with digital identity as a critical enabling technology.</p>
+                </div>
+                <div class="pitch-card">
+                    <h3>Business Model</h3>
+                    <p>Multiple revenue streams including subscription fees, transaction commissions, and premium data services.</p>
+                </div>
+                <div class="pitch-card">
+                    <h3>Our Ask</h3>
+                    <p>$2.5M seed round to expand operations, develop technology, and establish partnerships in key agricultural regions.</p>
+                </div>
+                <div class="pitch-card">
+                    <h3>Impact</h3>
+                    <p>Financial inclusion for millions of farmers, increased agricultural productivity, and strengthened food security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap">
+        <div class="container">
+            <div class="section-title">
+                <h2>Product Roadmap</h2>
+                <p>Our strategic plan for growth and impact</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Q3 2023</h3>
+                        <p>Platform development completed</p>
+                        <p>Pilot launch in two regions</p>
+                        <p>10,000 farmers registered</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>Q4 2023</h3>
+                        <p>Partnerships with 5 financial institutions</p>
+                        <p>Mobile app launched</p>
+                        <p>50,000 farmers registered</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Q1 2024</h3>
+                        <p>Expansion to 3 new countries</p>
+                        <p>Marketplace feature launched</p>
+                        <p>200,000 farmers registered</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>Q2 2024</h3>
+                        <p>Government partnership secured</p>
+                        <p>Premium services launched</p>
+                        <p>500,000 farmers registered</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Q3 2024</h3>
+                        <p>Series A funding round</p>
+                        <p>Expansion to 5 additional countries</p>
+                        <p>1M+ farmers registered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Transform Agriculture?</h2>
+            <p>Join us as an investor, partner, or early adopter and be part of the digital revolution in farming</p>
+            <a href="#contact" class="btn btn-light">Contact Us Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About eFarmerID</h3>
+                    <p>We're building the digital infrastructure to empower farmers worldwide through secure identity and access to services.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#canvas" style="color: white;">Business Model Canvas</a></p>
+                    <p><a href="#business-model" style="color: white;">Business Model</a></p>
+                    <p><a href="#investment" style="color: white;">Investment Pitch</a></p>
+                    <p><a href="#roadmap" style="color: white;">Roadmap</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: info@efarmerid.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                    <p>Address: 123 AgriTech Lane, Farmville, CA 94201</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 eFarmerID. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+</html>

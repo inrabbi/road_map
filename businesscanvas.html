@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Farmer ID | Interactive Business Model Canvas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: The application is structured to visually replicate the classic 3x3 grid of a Business Model Canvas. This design was chosen for its immediate recognizability and intuitive layout, allowing users to instantly understand the relationships between different business components. The flow is designed for exploration, with the central Value Proposition block acting as the anchor. This structure is the most effective way to translate the source document's inherent logic into an interactive format. -->
+    <!-- Visualization & Content Choices: Report Info: The nine sections of the Business Model Canvas (qualitative text). Goal: Organize & Inform. Viz/Presentation Method: The entire canvas is a diagram built with structured HTML and styled with Tailwind CSS to form a grid of cards. Each card represents a block of the canvas and uses a Unicode character as an icon for quick visual identification. Interaction: Subtle hover animations (lift and shadow) are added to each card to provide user feedback and make the canvas feel more dynamic. Justification: For this type of structured, qualitative information, a direct visual representation is superior to charts. This approach is clean, professional, and directly serves the goal of organizing the information clearly, while adhering to the NO SVG/Mermaid constraint. Library/Method: Tailwind CSS for layout and styling. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8; /* Warm off-white */
+        }
+        .canvas-card {
+            background-color: #FFFFFF;
+            border: 1px solid #EAE6E1; /* Light brown-gray border */
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .canvas-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.07);
+        }
+        .card-header {
+            color: #5D544A; /* Muted Brown */
+        }
+        .value-prop-card {
+            border-color: #6B8E23; /* Olive Green Accent */
+            border-width: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="min-h-screen p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#3C3633]">e-Farmer ID</h1>
+            <p class="mt-3 text-xl text-gray-600">Interactive Business Model Canvas</p>
+        </header>
+
+        <main class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+
+                <!-- Key Partners -->
+                <div class="lg:col-span-1">
+                    <div class="canvas-card p-6">
+                        <div class="card-header mb-4">
+                            <h2 class="text-lg font-bold flex items-center"><span class="text-2xl mr-3">🤝</span>Key Partners</h2>
+                        </div>
+                        <ul class="space-y-3 text-sm list-disc list-inside flex-grow">
+                            <li>Government & Development Agencies</li>
+                            <li>Agricultural Cooperatives</li>
+                            <li>Agri-Tech & Financial Institutions</li>
+                            <li>Technology Providers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Key Activities & Resources -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="canvas-card p-6">
+                        <div class="card-header mb-4">
+                            <h2 class="text-lg font-bold flex items-center"><span class="text-2xl mr-3">⚙️</span>Key Activities</h2>
+                        </div>
+                        <ul class="space-y-3 text-sm list-disc list-inside flex-grow">
+                            <li>Platform Development</li>
+                            <li>Farmer Onboarding</li>
+                            <li>Data Management & Analysis</li>
+                            <li>Partnership Management</li>
+                            <li>Marketplace Operation</li>
+                        </ul>
+                    </div>
+                    <div class="canvas-card p-6">
+                        <div class="card-header mb-4">
+                            <h2 class="text-lg font-bold flex items-center"><span class="text-2xl mr-3">🔑</span>Key Resources</h2>
+                        </div>
+                        <ul class="space-y-3 text-sm list-disc list-inside flex-grow">
+                            <li>Technology Platform</li>
+                            <li>Biometric Data</li>
+                            <li>Intellectual Property (IP)</li>
+                            <li>Talent & Capital</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Value Propositions -->
+                <div class="lg:col-span-1">
+                    <div class="canvas-card value-prop-card p-6">
+                        <div class="card-header mb-4">
+                            <h2 class="text-lg font-bold flex items-center text-[#6B8E23]"><span class="text-2xl mr-3">🎁</span>Value Propositions</h2>
+                        </div>
+                        <ul class="space-y-3 text-sm list-disc list-inside flex-grow">
+                            <li>**For Farmers:** Access to markets, finance, and support.</li>
+                            <li>**For Agri-businesses:** Verified and traceable supply chains.</li>
+                            <li>**For Gov/NGOs:** Accurate data for policy and monitoring.</li>
+                            <li>**For Financial Institutions:** Reduced risk and new client base.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Customer Relationships & Channels -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="canvas-card p-6">
+                        <div class="card-header mb-4">
+                            <h2 class="text-lg font-bold flex items-center"><span class="text-2xl mr-3">❤️</span>Customer Relationships</h2>
+                        </div>
+                        <ul class="space-y-3 text-sm list-disc list-inside flex-grow">
+                            <li>High-Touch (Gov/Co-ops)</li>
+                            <li>Low-Touch (Farmer App)</li>
+                            <li>Community-Based (Field Agents)</li>
+                        </ul>
+                    </div>
+                    <div class="canvas-card p-6">
+                        <div class="card-header mb-4">
+                            <h2 class="text-lg font-bold flex items-center"><span class="text-2xl mr-3">🚚</span>Channels</h2>
+                        </div>
+                        <ul class="space-y-3 text-sm list-disc list-inside flex-grow">
+                            <li>Direct Sales</li>
+                            <li>Strategic Partnerships</li>
+                            <li>Mobile Application</li>
+                            <li>Web Portal</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Customer Segments -->
+                <div class="lg:col-span-1">
+                    <div class="canvas-card p-6">
+                        <div class="card-header mb-4">
+                            <h2 class="text-lg font-bold flex items-center"><span class="text-2xl mr-3">🎯</span>Customer Segments</h2>
+                        </div>
+                        <ul class="space-y-3 text-sm list-disc list-inside flex-grow">
+                            <li>Farmers</li>
+                            <li>Agricultural Cooperatives</li>
+                            <li>Government Bodies</li>
+                            <li>Agri-businesses</li>
+                            <li>Financial Institutions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cost Structure & Revenue Streams -->
+                <div class="lg:col-span-5 grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="canvas-card p-6">
+                        <div class="card-header mb-4">
+                            <h2 class="text-lg font-bold flex items-center"><span class="text-2xl mr-3">💸</span>Cost Structure</h2>
+                        </div>
+                        <ul class="space-y-3 text-sm list-disc list-inside flex-grow grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+                            <li>Technology Development</li>
+                            <li>Operating Expenses</li>
+                            <li>Onboarding & Field Operations</li>
+                            <li>Partnership Fees</li>
+                        </ul>
+                    </div>
+                    <div class="canvas-card p-6">
+                        <div class="card-header mb-4">
+                            <h2 class="text-lg font-bold flex items-center"><span class="text-2xl mr-3">💰</span>Revenue Streams</h2>
+                        </div>
+                        <ul class="space-y-3 text-sm list-disc list-inside flex-grow grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+                            <li>Identity & Onboarding Fees</li>
+                            <li>Marketplace Commissions</li>
+                            <li>Data Analytics as a Service</li>
+                            <li>Software & Consulting</li>
+                            <li>Transaction Fees</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>

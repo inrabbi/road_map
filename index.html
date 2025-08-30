@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Farmer ID | Interactive Business Objectives</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with Green Accent -->
+    <!-- Application Structure Plan: The application transforms the linear list of objectives into a more intuitive, interactive experience. It uses a thematic structure with four core pillars: 'Digital Identity & Data', 'Marketplace & E-commerce', 'Services & Support', and 'Strategy & Growth'. This was chosen because the original 12 objectives naturally cluster into these groups, making the company's strategy easier to grasp. Users can select a pillar via interactive tabs to reveal the specific objectives within it. This non-linear exploration, supported by a central summary chart, allows for quicker comprehension and a more engaging overview than a static document. -->
+    <!-- Visualization & Content Choices: Report Info: 12 business objectives (text). Goal: Organize & Inform. Viz/Presentation Method: The core interaction is a tabbed interface (HTML/JS) to filter the textual objectives. To add a high-level visual summary to the text-heavy content, a donut chart (Chart.js/Canvas) is used. This chart visually represents the distribution of objectives across the four designed pillars, providing an immediate sense of the company's focus areas. Interaction: Clicking tabs updates the displayed text content and highlights the active tab. The chart is static but provides context. Justification: This combined approach makes dense, strategic text digestible and visually engaging, fulfilling the goal of easy exploration. Library/Method: Vanilla JS for interactivity, Chart.js for visualization. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FBFBF8; /* Warm neutral background */
+            color: #333;
+        }
+        .active-tab {
+            background-color: #227B4B !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .tab-item {
+            transition: all 0.3s ease-in-out;
+        }
+        .content-card {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 0;
+            transform: translateY(20px);
+            display: none;
+        }
+        .content-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="min-h-screen">
+        <header class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                <h1 class="text-4xl font-bold text-gray-900 leading-tight text-center">
+                    e-Farmer ID
+                </h1>
+                <p class="text-center text-lg text-gray-600 mt-2">Empowering Agriculture Through Digital Innovation</p>
+            </div>
+        </header>
+
+        <main class="py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-semibold text-gray-800">Our Core Objectives</h2>
+                    <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                        e-Farmer ID is dedicated to revolutionizing the agricultural sector. Our objectives are organized into four key pillars that drive our mission forward. Click on a pillar to explore our specific goals and initiatives.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
+                    <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold text-center text-gray-800 mb-4">Business Focus Areas</h3>
+                        <div class="chart-container">
+                            <canvas id="objectivesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <div class="mb-8">
+                            <div id="tabs" class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <button data-target="identity" class="tab-item w-full text-center py-3 px-2 bg-white rounded-lg shadow-md font-semibold text-gray-700 hover:bg-gray-100 active-tab">
+                                    Identity & Data
+                                </button>
+                                <button data-target="marketplace" class="tab-item w-full text-center py-3 px-2 bg-white rounded-lg shadow-md font-semibold text-gray-700 hover:bg-gray-100">
+                                    Marketplace
+                                </button>
+                                <button data-target="services" class="tab-item w-full text-center py-3 px-2 bg-white rounded-lg shadow-md font-semibold text-gray-700 hover:bg-gray-100">
+                                    Services & Support
+                                </button>
+                                <button data-target="strategy" class="tab-item w-full text-center py-3 px-2 bg-white rounded-lg shadow-md font-semibold text-gray-700 hover:bg-gray-100">
+                                    Strategy & Growth
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="content-area" class="relative">
+                            <div id="identity-content" class="content-card">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Digital Identity & Data Solutions</h3>
+                                    <p class="text-gray-600 mb-6">This pillar forms the bedrock of our ecosystem, focusing on creating secure and reliable digital identities for farmers and leveraging data to drive efficiency and transparency across the agricultural value chain.</p>
+                                    <ul class="space-y-4 text-gray-700"></ul>
+                                </div>
+                            </div>
+                            <div id="marketplace-content" class="content-card">
+                                 <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Marketplace & E-commerce</h3>
+                                    <p class="text-gray-600 mb-6">We are building a comprehensive digital marketplace to connect farmers with suppliers, buyers, and service providers, streamlining transactions and creating new economic opportunities.</p>
+                                    <ul class="space-y-4 text-gray-700"></ul>
+                                </div>
+                            </div>
+                            <div id="services-content" class="content-card">
+                                 <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Services & Support</h3>
+                                    <p class="text-gray-600 mb-6">Beyond technology, we provide crucial support services, including expert consulting and training, while promoting financial inclusion to ensure farmers can fully benefit from the digital economy.</p>
+                                    <ul class="space-y-4 text-gray-700"></ul>
+                                </div>
+                            </div>
+                            <div id="strategy-content" class="content-card">
+                                 <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Strategy & Growth</h3>
+                                    <p class="text-gray-600 mb-6">Our long-term vision is sustained by strategic partnerships, continuous innovation, and the protection of our intellectual property, ensuring our growth aligns with global food security initiatives.</p>
+                                    <ul class="space-y-4 text-gray-700"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const objectivesData = {
+                identity: [
+                    "To design, develop, market, and deploy digital identity solutions for farmers and agricultural stakeholders, including biometric, blockchain, and mobile-based technologies.",
+                    "To provide farmer verification, authentication, and traceability services, including the creation and management of biometric and digital identity databases.",
+                    "To offer database hosting, data management, and analytics services for cooperatives, agricultural extension agencies, and related institutions.",
+                    "To develop, license, and sell software and hardware tools used in agricultural data collection, onboarding of farmers, and monitoring of agricultural activities.",
+                    "To collect, process, and analyze agricultural data for government, development partners, research institutions, and private organizations to support evidence-based decision-making."
+                ],
+                marketplace: [
+                    "To establish and operate an online marketplace for the sale and distribution of agricultural inputs, produce, equipment, and services.",
+                    "To provide e-commerce support services including payment integration, logistics management, and digital inventory solutions within the agricultural value chain."
+                ],
+                services: [
+                    "To engage in the provision of consulting, training, and technical support in agricultural technology, digital identity management, and data-driven farming solutions.",
+                    "To promote rural financial inclusion through digital onboarding of farmers, mobile-enabled identity verification, and access to agri-financial services."
+                ],
+                strategy: [
+                    "To acquire, register, manage, and exploit intellectual property rights including patents, trademarks, copyrights, and software relating to agricultural technology and digital platforms.",
+                    "To collaborate with or enter into partnerships, joint ventures, or strategic alliances with public, private, or international bodies to support agricultural digitization and food security initiatives.",
+                    "To undertake any other business or services that are incidental or conducive to the attainment of the above objects."
+                ]
+            };
+
+            function populateContent() {
+                for (const category in objectivesData) {
+                    const contentDiv = document.getElementById(`${category}-content`);
+                    const ul = contentDiv.querySelector('ul');
+                    objectivesData[category].forEach(text => {
+                        const li = document.createElement('li');
+                        li.className = 'flex items-start';
+                        li.innerHTML = `<span class="flex-shrink-0 mr-3 mt-1 w-5 h-5 bg-green-100 text-green-800 rounded-full flex items-center justify-center text-xs font-bold">✔</span><span>${text}</span>`;
+                        ul.appendChild(li);
+                    });
+                }
+            }
+            
+            const tabs = document.querySelectorAll('.tab-item');
+            const contentCards = document.querySelectorAll('.content-card');
+
+            function showContent(targetId) {
+                contentCards.forEach(card => {
+                    card.classList.remove('visible');
+                });
+                const targetContent = document.getElementById(`${targetId}-content`);
+                if (targetContent) {
+                    setTimeout(() => {
+                        targetContent.classList.add('visible');
+                    }, 50);
+                }
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active-tab'));
+                    tab.classList.add('active-tab');
+                    const target = tab.getAttribute('data-target');
+                    showContent(target);
+                });
+            });
+            
+            populateContent();
+            showContent('identity');
+
+            const ctx = document.getElementById('objectivesChart').getContext('2d');
+            const chartData = {
+                labels: ['Identity & Data', 'Marketplace', 'Services & Support', 'Strategy & Growth'],
+                datasets: [{
+                    label: 'Number of Objectives',
+                    data: [
+                        objectivesData.identity.length, 
+                        objectivesData.marketplace.length, 
+                        objectivesData.services.length, 
+                        objectivesData.strategy.length
+                    ],
+                    backgroundColor: [
+                        '#227B4B', // Dark Green
+                        '#5DB075', // Medium Green
+                        '#F2C94C', // Accent Yellow
+                        '#828282'  // Neutral Gray
+                    ],
+                    borderColor: '#FBFBF8',
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 14,
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            enabled: true,
+                            titleFont: { size: 16, weight: 'bold', family: 'Inter' },
+                            bodyFont: { size: 14, family: 'Inter' },
+                            padding: 12,
+                            boxPadding: 4,
+                            cornerRadius: 8,
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
